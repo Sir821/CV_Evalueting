@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Evaluating - Оціни свій шанс на успіх</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a1628 0%, #1a2744 50%, #0d1f3c 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            color: #60a5fa;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 30px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #ffffff 0%, #93c5fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: #94a3b8;
+            max-width: 700px;
+            margin: 0 auto 50px;
+            line-height: 1.8;
+        }
+
+        /* Photo Gallery */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto 60px;
+        }
+
+        .photo-frame {
+            aspect-ratio: 4/3;
+            border: 3px solid #3b82f6;
+            border-radius: 16px;
+            background: rgba(59, 130, 246, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .photo-frame::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+        }
+
+        .photo-frame:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2);
+            border-color: #60a5fa;
+        }
+
+        .photo-frame span {
+            color: #3b82f6;
+            font-weight: 600;
+            font-size: 14px;
+            z-index: 1;
+        }
+
+        /* Product Section */
+        .product-section {
+            padding: 80px 0;
+            background: rgba(255, 255, 255, 0.02);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .section-label {
+            text-align: center;
+            color: #3b82f6;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 60px;
+            line-height: 1.3;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(30, 58, 138, 0.1) 100%);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 20px;
+            padding: 35px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .feature-card p {
+            color: #94a3b8;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        /* Video Section */
+        .video-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .video-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+
+        .video-container {
+            max-width: 900px;
+            margin: 0 auto 40px;
+            aspect-ratio: 16/9;
+            background: rgba(59, 130, 246, 0.1);
+            border: 2px solid #3b82f6;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .video-placeholder {
+            text-align: center;
+        }
+
+        .video-placeholder-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+            opacity: 0.6;
+        }
+
+        .video-placeholder p {
+            color: #60a5fa;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        /* Email Form Section */
+        .email-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(30, 58, 138, 0.08) 100%);
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .email-content {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .email-content h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .email-content p {
+            color: #94a3b8;
+            font-size: 18px;
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+
+        .email-form {
+            display: flex;
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .email-form input {
+            flex: 1;
+            padding: 16px 24px;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .email-form input::placeholder {
+            color: #64748b;
+        }
+
+        .email-form input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .email-form button {
+            padding: 16px 32px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            border: none;
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            white-space: nowrap;
+        }
+
+        .email-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+        }
+
+        .form-note {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        footer p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero-subtitle {
+                font-size: 17px;
+            }
+
+            .photo-gallery {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 30px;
+            }
+
+            .email-form {
+                flex-direction: column;
+            }
+
+            .email-form button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">AI-Powered Recruitment Technology</div>
+            <h1>Перетворіть своє CV на ідеальний «метч» за лічені секунди 🚀</h1>
+            <p class="hero-subtitle">
+                Скільки разів ви відправляли відгук на вакансію в «чорну діру» без жодної відповіді? 
+                Забудьте про здогадки та сліпу удачу. Зустрічайте ваш особистий ШІ-навігатор у світі кар'єри, 
+                який точно знає, що хочуть бачити рекрутери.
+            </p>
+
+            <div class="photo-gallery">
+                <div class="photo-frame">
+                    <span>Фото 1</span>
+                </div>
+                <div class="photo-frame">
+                    <span>Фото 2</span>
+                </div>
+                <div class="photo-frame">
+                    <span>Фото 3</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="product-section">
+        <div class="container">
+            <p class="section-label">Як ми допомагаємо вам отримати офер</p>
+            <h2 class="section-title">Ваш шлях до омріяної роботи починається тут</h2>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Персональний скоринг шансів</h3>
+                    <p>Завантажте своє CV та опис бажаної вакансії. Наш алгоритм миттєво проаналізує їх і покаже чіткий відсоток збігу. Дізнайтеся свої реальні шанси ще до того, як натиснете кнопку «Відправити».</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Аналіз сліпих зон (Keyword Gap)</h3>
+                    <p>Обійдіть автоматичні фільтри компаній (ATS). ШІ просканує текст і підкаже, яких критично важливих ключових слів та «buzzwords» бракує у вашому профілі, щоб розмовляти з роботодавцем однією мовою.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <h3>Магія кнопки «Покращити»</h3>
+                    <p>Не витрачайте години на підбір правильних слів. Натисніть лише одну кнопку, і штучний інтелект автоматично перепише ваше резюме, адаптуючи ваш досвід під вимоги конкретної вакансії, підіймаючи релевантність до ідеальних 100%.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>Стратегія кар'єрного зростання</h3>
+                    <p>Отримайте не лише бездоганну структуру CV, але й план дій. Система порадить «швидкі» навички, які ви можете опанувати вже сьогодні, щоб додати їх у резюме та стати кандидатом №1 на ринку.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-section">
+        <div class="container">
+            <h2 class="video-title">Подивіться, як це працює</h2>
+            <div class="video-container">
+                <div class="video-placeholder">
+                    <div class="video-placeholder-icon">▶️</div>
+                    <p>Відео буде додано найближчим часом</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="email-section">
+        <div class="container">
+            <div class="email-content">
+                <h2>Хотите быть в числе первых? ✨</h2>
+                <p>Залиште свій email, і ми повідомимо вас, коли наш продукт буде готовий. Перші 100 користувачів отримають ексклюзивний ранній доступ та спеціальні умови!</p>
+                <form class="email-form" onsubmit="handleSubmit(event)">
+                    <input type="text" placeholder="Ваше ім'я" required>
+                    <input type="email" placeholder="Ваш email" required>
+                    <button type="submit">Дізнатися першим</button>
+                </form>
+                <p class="form-note">Ми не передаємо ваші дані третім особам. Обіцяємо!</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 CV Evaluating. Всі права захищені.</p>
+        </div>
+    </footer>
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            const inputs = event.target.querySelectorAll('input');
+            const name = inputs[0].value;
+            const email = inputs[1].value;
+            alert(`Дякуємо, ${name}! Ми повідомимо вас на ${email}, коли продукт буде готовий.`);
+            inputs[0].value = '';
+            inputs[1].value = '';
+        }
+    </script>
+</body>
+</html>
